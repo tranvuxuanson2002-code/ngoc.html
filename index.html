@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For Kait 🌸</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      overflow: hidden;
+
+      background: linear-gradient(to bottom, #fce4ec, #f8bbd0);
+
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    h1 {
+      color: #d63384;
+      font-size: 28px;
+      line-height: 1.6;
+      animation: fadeIn 2s ease-in-out;
+      max-width: 650px;
+    }
+
+    button {
+      margin-top: 25px;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 20px;
+      background: #ff80ab;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ff4d88;
+      transform: scale(1.05);
+    }
+
+    .breath {
+      margin-top: 20px;
+      font-size: 18px;
+      color: #c2185b;
+      opacity: 0;
+      transition: 0.5s;
+    }
+
+    .extra {
+      margin-top: 15px;
+      font-size: 16px;
+      color: #ad1457;
+      opacity: 0;
+      transition: 0.5s;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .heart {
+      position: absolute;
+      color: #ff99bb;
+      font-size: 18px;
+      animation: float 6s linear infinite;
+      opacity: 0.6;
+    }
+
+    @keyframes float {
+      from { transform: translateY(100vh); }
+      to { transform: translateY(-10vh); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>
+    Hey princess… 🌸<br>
+    I know you’ve been really stressed lately 🥺<br>
+    You’ve been working so hard for this exam,<br>
+    and I just want you to know…<br>
+    You are more capable than you think.<br>
+    You are doing better than you realize.<br>
+    It’s okay to feel overwhelmed sometimes,<br>
+    but don’t forget how strong you are 💗<br>
+    Remember, I'm here for you anytime you need.<br>
+    I believe in you. Always.
+  </h1>
+
+  <button onclick="startComfort()">Take a breath with me 💕</button>
+
+  <div class="breath" id="breathText">
+    Breathe in… 🌿<br>
+    Hold…<br>
+    Breathe out… 💗
+  </div>
+
+  <div class="extra" id="extraText">
+    You don’t have to do everything perfectly…<br>
+    just do your best — that’s already enough 🌷
+  </div>
+
+  <audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    function startComfort() {
+      const music = document.getElementById("bgMusic");
+      const breath = document.getElementById("breathText");
+      const extra = document.getElementById("extraText");
+
+      music.play();
+
+      breath.style.opacity = 1;
+
+      setTimeout(() => {
+        extra.style.opacity = 1;
+      }, 3000);
+
+      for (let i = 0; i < 12; i++) {
+        let heart = document.createElement("div");
+        heart.innerHTML = "💗";
+        heart.className = "heart";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (15 + Math.random() * 20) + "px";
+        heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+        document.body.appendChild(heart);
+      }
+    }
+  </script>
+
+</body>
+</html>
